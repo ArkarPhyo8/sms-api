@@ -4,6 +4,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { config } from "dotenv";
 import cors from "cors";
+import swaggerUi from "swagger-ui-express";
 
 //Import Routes
 import schoolRouter from "./routes/school.routes";
@@ -29,6 +30,7 @@ import bookIssueRouter from "./routes/book-issue.routes";
 import { globalErrorHandler } from "./middleware/error.middleware";
 import { notFoundHandler } from "./middleware/notFound.middleware";
 import { authMiddleware } from "./middleware/auth.middleware";
+import { openApiSpec } from "./docs/openapi";
 
 config();
 const app: Express = express();
@@ -47,6 +49,8 @@ app.use(cors(corsOptions));
 //Body Parser Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openApiSpec));
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
